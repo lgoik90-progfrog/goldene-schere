@@ -1,0 +1,12 @@
+{
+  "name": "goldene-schere",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ultrasimpler PWA-Prototyp fuer Goldene Schere",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

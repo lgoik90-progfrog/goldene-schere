@@ -1,0 +1,17 @@
+node_modules
+.git
+*.log
+.env*
+.DS_Store
+.vscode
+temp/
+build/
+dist/
+coverage/
+.nyc_output/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.DS_Store
+Thumbs.db

@@ -8,6 +8,12 @@ Ziel:
 - Fuer den ersten externen Handytest reicht eine minimale statische Seite mit dem Text `Test 1`
 - Deployment-Pfad zuerst ohne Node-Backend, damit der QR-Test sofort pruefbar ist
 
+## Folgeentscheidung nach Phase 1
+
+- Fuer die echte Termin-App wird wieder der Node-Server benoetigt
+- Grund: Buchung, Storno, Admin-Login, Blocker und Urlaub laufen ueber `/api/*` und `data/store.json`
+- Konsequenz fuer den naechsten echten Online-Schritt: kein reiner `public/`-Deploy mehr, sondern Node-faehiges Hosting wie Render oder Railway
+
 ## Stack-Entscheidung
 
 Gewaehlter Stack:

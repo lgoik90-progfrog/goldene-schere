@@ -3,24 +3,26 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Goldene Schere - Test 1</title>
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        font-family: Arial, sans-serif;
-        background: #f7efe5;
-        color: #2b2118;
-      }
-
-      h1 {
-        font-size: 3rem;
-      }
-    </style>
+    <meta name="theme-color" content="#d78b2c">
+    <meta name="description" content="Terminbuchung fuer den Friseursalon Goldene Schere">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Goldene Schere">
+    <title>Goldene Schere</title>
+    <link rel="icon" href="/icons/app-192.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/app-192.svg">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <h1>Test 1</h1>
+    <div id="app"></div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js"));
+      }
+    </script>
+    <script src="/appointment-model.js"></script>
+    <script src="/app.js"></script>
   </body>
 </html>

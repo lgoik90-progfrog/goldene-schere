@@ -30,6 +30,28 @@ Beispiel: [.env.example](/home/lgoik/code/goldene-schere/.env.example)
   Oeffentliche oder gewuenschte Basis-URL, z. B. `https://goldene-schere.onrender.com`
   Wenn gesetzt, wird sie fuer sichtbare Kunden-/Admin-Links und fuer QR-Codes bevorzugt verwendet
 
+## Zentrale Salon-Konfiguration
+
+Die geschaeftsrelevanten Platzhalter und Basistexte liegen zentral in:
+
+- [lib/salon-config.js](/home/lgoik/code/goldene-schere/lib/salon-config.js)
+
+Dort werden gepflegt:
+
+- Salonname und Kurzname
+- Logo-Referenz
+- Beschreibungstext
+- Telefonnummer
+- Adresszeilen
+- Oeffnungszeiten
+- Hinweise fuer Buchung, Storno und Admin
+- Platzhalter fuer Impressum und Datenschutz
+
+Wichtig:
+
+- Adresse, Telefonnummer, Oeffnungszeiten und Rechtstexte vor Go-live vom Inhaber pruefen
+- `ADMIN_PIN` und `PUBLIC_BASE_URL` bleiben weiterhin ENV-gesteuert
+
 ## Lokal starten
 
 ```bash
@@ -64,6 +86,10 @@ Produktionsnah bedeutet hier:
 - Mit `PUBLIC_BASE_URL`
   QR-Codes und sichtbare Links verwenden konsequent diese URL
   Das ist der vorgesehene Weg fuer spaetere robuste Handy-Nutzung ueber HTTPS
+- Die QR-SVGs werden beim Serverstart neu erzeugt
+  Antworten unter `/qr/*` werden bewusst nicht gecacht, damit nach URL-Wechseln keine alten QR-Ziele verdeckt aktiv bleiben
+- Das Manifest wird dynamisch aus `lib/salon-config.js` ausgeliefert
+  So bleiben Name, Beschreibung und App-Farben zentral steuerbar
 
 ## Handy-Test
 
@@ -90,6 +116,8 @@ Produktionsnah bedeutet hier:
 - QR-Codes unter `public/qr/customer.svg` und `public/qr/admin.svg`
 - Test-Links fuer PC und Handy direkt im UI
 - PWA-Basis mit Manifest, Icons und Service Worker
+- Impressum unter `/impressum`
+- Datenschutz unter `/datenschutz`
 
 ## Deployment-Hinweise fuer Render oder Railway
 
@@ -112,9 +140,20 @@ Produktionsnah bedeutet hier:
 
 - `ADMIN_PIN` nicht beim lokalen Default `2580` lassen
 - `PUBLIC_BASE_URL` auf eine echte HTTPS-URL setzen
+- Platzhalter in `lib/salon-config.js` fuer Adresse, Telefon, Impressum und Datenschutz ersetzen
 - Dateibasierte Persistenz ist nur MVP-tauglich, nicht dauerhaft robust
 - Admin-Login ist einfach gehalten und nur begrenzt sicher
 - Vor oeffentlicher Nutzung Backend-Persistenz und Admin-Schutz weiter haerten
+
+## Minimaler Go-Live-Check
+
+- `npm start`
+- `/api/health` muss `ok` liefern
+- `/`, `/admin`, `/print`, `/impressum` und `/datenschutz` muessen laden
+- Kundenbuchung einmal komplett testen
+- Storno einmal komplett testen
+- Admin-Login, Statuswechsel, Blocker und Urlaub einmal testen
+- Kunden-QR und Admin-QR mit echtem Handy pruefen
 
 ## Daten
 

@@ -11,7 +11,9 @@ const {
   createExpiredSessionCookie,
   createSession,
   createSessionCookie,
-  hasValidSession
+  hasValidSession,
+  isRateLimited,
+  recordFailedAttempt
 } = require("./lib/admin-auth");
 const { createAppointmentModel } = require("./public/appointment-model");
 
@@ -147,11 +149,45 @@ async function ensureQrAssets() {
 function toClientConfig() {
   return {
     name: salonConfig.name,
+    shortName: salonConfig.shortName,
+    description: salonConfig.description,
+    logoPath: salonConfig.logoPath,
+    themeColor: salonConfig.themeColor,
+    backgroundColor: salonConfig.backgroundColor,
+    business: salonConfig.business,
     nodeEnv: salonConfig.nodeEnv,
     usesDefaultAdminPin: salonConfig.usesDefaultAdminPin,
     bookingWindowDays: salonConfig.bookingWindowDays,
     slotDurationMinutes: salonConfig.slotDurationMinutes,
     openingHours: salonConfig.openingHours
+  };
+}
+
+function buildManifest() {
+  return {
+    name: salonConfig.name,
+    short_name: salonConfig.shortName,
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: salonConfig.backgroundColor,
+    theme_color: salonConfig.themeColor,
+    description: salonConfig.description,
+    icons: [
+      {
+        src: "/icons/app-192.svg",
+        sizes: "192x192",
+        type: "image/svg+xml",
+        purpose: "any"
+      },
+      {
+        src: "/icons/app-512.svg",
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "any"
+      }
+    ]
   };
 }
 
@@ -271,7 +307,13 @@ function requireAdmin(request, response) {
 }
 
 function resolveFilePath(urlPath) {
-  if (urlPath === "/" || urlPath === "/admin" || urlPath === "/print") {
+  if (
+    urlPath === "/" ||
+    urlPath === "/admin" ||
+    urlPath === "/print" ||
+    urlPath === "/impressum" ||
+    urlPath === "/datenschutz"
+  ) {
     return path.join(PUBLIC_DIR, "index.html");
   }
 
@@ -691,6 +733,14 @@ const server = http.createServer(async (request, response) => {
       return;
     }
 
+    if (requestUrl.pathname === "/manifest.webmanifest") {
+      sendJson(response, 200, buildManifest(), {
+        "Content-Type": "application/manifest+json; charset=utf-8",
+        "Cache-Control": "no-store"
+      });
+      return;
+    }
+
     const filePath = resolveFilePath(requestUrl.pathname);
     fs.readFile(filePath, (error, content) => {
       if (error) {
@@ -699,9 +749,19 @@ const server = http.createServer(async (request, response) => {
       }
 
       const extension = path.extname(filePath);
-      response.writeHead(200, {
+      const headers = {
         "Content-Type": MIME_TYPES[extension] || "application/octet-stream"
-      });
+      };
+
+      if (requestUrl.pathname.startsWith("/qr/")) {
+        headers["Cache-Control"] = "no-store";
+      }
+
+      if (requestUrl.pathname === "/service-worker.js") {
+        headers["Cache-Control"] = "no-cache";
+      }
+
+      response.writeHead(200, headers);
       response.end(content);
     });
   } catch (error) {

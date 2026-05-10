@@ -1,21 +1,26 @@
-const CACHE_NAME = "goldene-schere-v3";
+const CACHE_NAME = "goldene-schere-v5";
 const ASSETS = [
   "/",
   "/admin",
   "/print",
+  "/impressum",
+  "/datenschutz",
   "/styles.css",
   "/appointment-model.js",
   "/app.js",
   "/manifest.webmanifest",
   "/icons/app-192.svg",
-  "/icons/app-512.svg",
-  "/qr/customer.svg",
-  "/qr/admin.svg"
+  "/icons/app-512.svg"
 ];
 
 function isApiRequest(request) {
   const url = new URL(request.url);
   return url.pathname.startsWith("/api/");
+}
+
+function isRuntimeManagedAsset(request) {
+  const url = new URL(request.url);
+  return url.pathname.startsWith("/qr/") || url.pathname === "/manifest.webmanifest";
 }
 
 self.addEventListener("install", (event) => {
@@ -34,6 +39,11 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (isApiRequest(event.request)) {
+    return;
+  }
+
+  if (isRuntimeManagedAsset(event.request)) {
+    event.respondWith(fetch(event.request));
     return;
   }
 

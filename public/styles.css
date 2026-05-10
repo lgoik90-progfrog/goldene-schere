@@ -1,6 +1,6 @@
 :root {
   --bg: #f6f1e8;
-  --surface: rgba(255, 250, 242, 0.88);
+  --surface: rgba(255, 250, 242, 0.9);
   --surface-strong: #fffaf2;
   --text: #23190f;
   --muted: #6c5a49;
@@ -10,7 +10,7 @@
   --shadow: 0 18px 40px rgba(52, 31, 12, 0.12);
   --radius: 24px;
   --tap-size: 52px;
-  font-family: "Segoe UI", sans-serif;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
 }
 
 * {
@@ -85,9 +85,31 @@ img {
   font-size: 0.78rem;
 }
 
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.brand-lockup {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.brand-logo {
+  width: 72px;
+  height: 72px;
+  padding: 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(215, 139, 44, 0.18);
+  background: rgba(255, 248, 235, 0.95);
+}
+
 .hero h1 {
   margin: 0;
-  max-width: 12ch;
+  max-width: 13ch;
   font-size: clamp(2.4rem, 6vw, 4.8rem);
   line-height: 0.94;
   overflow-wrap: anywhere;
@@ -99,8 +121,7 @@ img {
   font-size: 1.05rem;
 }
 
-.hero-actions,
-.nav-links {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -170,17 +191,13 @@ img {
 }
 
 .hours-list,
-.admin-list,
-.slot-list,
-.feature-list {
+.slot-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.hours-list li,
-.admin-list li,
-.feature-list li {
+.hours-list li {
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -188,9 +205,7 @@ img {
   border-bottom: 1px solid rgba(65, 42, 20, 0.08);
 }
 
-.hours-list li:last-child,
-.admin-list li:last-child,
-.feature-list li:last-child {
+.hours-list li:last-child {
   border-bottom: 0;
 }
 
@@ -260,14 +275,7 @@ img {
   grid-column: 1 / -1;
 }
 
-.field input {
-  min-height: var(--tap-size);
-  padding: 0 14px;
-  border: 1px solid rgba(65, 42, 20, 0.14);
-  border-radius: 16px;
-  background: rgba(255, 252, 247, 0.95);
-}
-
+.field input,
 .select-input {
   min-height: var(--tap-size);
   padding: 0 14px;
@@ -278,6 +286,27 @@ img {
 
 .muted {
   color: var(--muted);
+}
+
+.card-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.info-list {
+  display: grid;
+  gap: 6px;
+}
+
+.info-list p {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .stats {
@@ -376,15 +405,14 @@ img {
   font-weight: 600;
 }
 
-.section-title {
-  margin: 28px 0 14px;
-  font-size: 1.35rem;
-}
-
 .qr-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+.qr-grid-single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .qr-card {
@@ -401,10 +429,6 @@ img {
   max-width: 180px;
   aspect-ratio: 1;
   margin: 0 auto 10px;
-}
-
-.helper-links {
-  margin-top: 16px;
 }
 
 .booking-list {
@@ -490,6 +514,30 @@ img {
   margin: 6px 0 0;
 }
 
+.page-footer {
+  margin-top: 24px;
+  padding: 16px 0 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.footer-links a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(35, 25, 15, 0.06);
+  text-decoration: none;
+}
+
+.legal-copy p {
+  margin: 0 0 12px;
+}
+
 .print-page {
   max-width: 760px;
 }
@@ -501,14 +549,40 @@ img {
 
 .print-line {
   margin: 10px 0;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+}
+
+.print-hours .hours-list {
+  margin-top: 10px;
+}
+
+.qr-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.qr-item {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 252, 247, 0.92);
+  text-align: center;
+}
+
+.qr-code {
+  width: min(100%, 220px);
+  margin: 12px auto;
 }
 
 @media (max-width: 860px) {
   .grid-two,
   .stats,
   .form-grid,
-  .qr-grid {
+  .qr-grid,
+  .info-grid,
+  .qr-section {
     grid-template-columns: 1fr;
   }
 
@@ -528,23 +602,20 @@ img {
   }
 
   .hero-actions,
-  .nav-links,
-  .booking-actions {
+  .booking-actions,
+  .footer-links {
     flex-direction: column;
   }
 
   .hero-actions > *,
-  .nav-links > *,
   .booking-actions > *,
+  .footer-links > *,
   .button,
   .button-secondary {
     width: 100%;
   }
 
-  .slot-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .brand-lockup,
   .booking-head,
   .list-row,
   .result-row {

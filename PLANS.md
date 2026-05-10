@@ -1,5 +1,13 @@
 # Projektplan
 
+## Phase 1 Online-Test
+
+Ziel:
+
+- So schnell wie moeglich eine oeffentliche URL bereitstellen
+- Fuer den ersten externen Handytest reicht eine minimale statische Seite mit dem Text `Test 1`
+- Deployment-Pfad zuerst ohne Node-Backend, damit der QR-Test sofort pruefbar ist
+
 ## Stack-Entscheidung
 
 Gewaehlter Stack:
